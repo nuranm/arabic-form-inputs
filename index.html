@@ -5,11 +5,11 @@
 <script>document.documentElement.classList.add("js");</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0d12">
-<title>عناصر إدخال عربية · ١٧ مكوّن RTL</title>
-<meta property="og:title" content="عناصر إدخال عربية · ١٧ مكوّن RTL">
-<meta property="og:description" content="سبعة عشر عنصر إدخال عربي RTL شغالة فعلًا: عنوان عائم، مؤشر كلمة مرور، خانات رمز، وسوم، شريط مدى، قائمة بحث، تقييم بالوجوه، سحب وإفلات، نطاق تاريخ، تحقق ذكي، وحقل تلقائي النمو، عدّاد، مدى مزدوج، إدخال صوتي، أزرار مقسّمة، تحقق المتصفح، واختيار قابل للتخصيص.">
+<title>عناصر إدخال عربية · ١٨ مكوّن RTL</title>
+<meta property="og:title" content="عناصر إدخال عربية · ١٨ مكوّن RTL">
+<meta property="og:description" content="ثمانية عشر عنصر إدخال عربي RTL شغالة فعلًا: عنوان عائم، مؤشر كلمة مرور، خانات رمز، وسوم، شريط مدى، قائمة بحث، تقييم بالوجوه، سحب وإفلات، نطاق تاريخ، تحقق ذكي، وحقل تلقائي النمو، عدّاد، مدى مزدوج، إدخال صوتي، أزرار مقسّمة، تحقق المتصفح، واختيار قابل للتخصيص، وتنبيهات توست.">
 <meta property="og:type" content="website">
-<meta name="description" content="سبعة عشر عنصر إدخال عربي RTL شغالة فعلًا، بدون مكتبات: من العنوان العائم والوسوم ونطاق التاريخ، لحقل تلقائي النمو وعدّاد ومدى مزدوج وإدخال صوتي وتحقق المتصفح.">
+<meta name="description" content="ثمانية عشر عنصر إدخال عربي RTL شغالة فعلًا، بدون مكتبات: من العنوان العائم والوسوم ونطاق التاريخ، لحقل تلقائي النمو وعدّاد ومدى مزدوج وإدخال صوتي وتحقق المتصفح.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0d12'/%3E%3Crect x='14' y='18' width='36' height='7' rx='3.5' fill='%232dd4bf'/%3E%3Crect x='14' y='31' width='24' height='7' rx='3.5' fill='%23f4b860'/%3E%3Crect x='14' y='44' width='30' height='7' rx='3.5' fill='%233f4a5a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -673,13 +673,97 @@ svg{display:block}
 @media print{
   .js .card{opacity:1;transform:none}
 }
+
+/* ===== ١٨ toasts ===== */
+.t-acts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.t-acts .btn{width:auto;padding:10px 12px;font-size:13px}
+.t-acts .t-ok{background:var(--ok);box-shadow:0 12px 26px -16px rgba(52,211,153,.9)}
+.t-acts .t-bad{background:var(--danger);color:#2a0b0b;box-shadow:0 12px 26px -16px rgba(248,113,113,.9)}
+.t-acts .t-warn{background:var(--warn);color:#2a1f03;box-shadow:0 12px 26px -16px rgba(251,191,36,.9)}
+.t-acts .t-info{background:#60a5fa;color:#08243f;box-shadow:0 12px 26px -16px rgba(96,165,250,.9)}
+.t-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.t-opt{display:grid;gap:5px;font-size:11.5px;color:var(--muted-2)}
+.t-sel{
+  width:100%;font:inherit;font-size:13px;color:var(--text);
+  background:var(--surface-2);border:1px solid var(--line-strong);
+  border-radius:10px;padding:9px 10px;cursor:pointer;
+}
+.t-sel:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+
+.toasts{
+  position:fixed;inset-inline:0;z-index:60;
+  display:flex;justify-content:center;
+  padding:10px clamp(10px,3vw,18px);
+  pointer-events:none;
+}
+.toasts[data-pos="top"]{top:0}
+.toasts[data-pos="bottom"]{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.toasts__stack{display:flex;flex-direction:column;gap:8px;width:100%;max-width:min(430px,100%)}
+.toasts__live{display:flex;flex-direction:column;gap:8px}
+.toasts[data-pos="top"] .toasts__live{flex-direction:column-reverse}
+.toast{
+  position:relative;overflow:hidden;
+  pointer-events:auto;
+  display:flex;align-items:flex-start;gap:10px;
+  background:linear-gradient(180deg,#1a2432,#111823);
+  border:1px solid var(--line-strong);
+  border-inline-start:3px solid var(--brand);
+  border-radius:14px;
+  padding:11px 12px 12px;
+  color:var(--text);
+  box-shadow:0 22px 44px -24px rgba(0,0,0,.95);
+  animation:toastIn .3s var(--ease) both;
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+.toast.is-out{opacity:0;transform:translateY(-6px) scale(.98);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.toast__icon{
+  flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;font-weight:700;
+  margin-top:1px;
+}
+.toast__body{flex:1;min-width:0}
+.toast__title{font-size:13.5px;font-weight:700;line-height:1.4}
+.toast__msg{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.55}
+.toast__close{
+  flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;
+  background:none;border:0;border-radius:8px;color:var(--muted);
+  font:inherit;font-size:15px;line-height:1;cursor:pointer;
+}
+.toast__close:hover{color:var(--text);background:rgba(255,255,255,.08)}
+.toast__close:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.toast__bar{
+  position:absolute;inset-inline:0;bottom:0;height:2px;
+  background:currentColor;opacity:.45;
+  transform-origin:right;
+  animation:toastBar linear forwards;
+}
+@keyframes toastBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.toast.is-paused .toast__bar{animation-play-state:paused}
+.toast--ok{border-inline-start-color:var(--ok)}
+.toast--bad{border-inline-start-color:var(--danger)}
+.toast--warn{border-inline-start-color:var(--warn)}
+.toast--info{border-inline-start-color:#60a5fa}
+.toast--ok .toast__icon{background:rgba(52,211,153,.16);color:var(--ok)}
+.toast--bad .toast__icon{background:rgba(248,113,113,.16);color:var(--danger)}
+.toast--warn .toast__icon{background:rgba(251,191,36,.16);color:var(--warn)}
+.toast--info .toast__icon{background:rgba(96,165,250,.16);color:#60a5fa}
+.toast--ok .toast__bar{color:var(--ok)}
+.toast--bad .toast__bar{color:var(--danger)}
+.toast--warn .toast__bar{color:var(--warn)}
+.toast--info .toast__bar{color:#60a5fa}
+@media (prefers-reduced-motion:reduce){
+  .toast{animation:none}
+  .toast.is-out{transition:none}
+  .toast__bar{display:none}
+}
+
 </style>
 </head>
 <body>
 <header class="hero wrap">
-  <span class="badge"><span class="dot"></span> ١٠ مكوّنات · عربي <b>RTL</b> · بدون مكتبات</span>
+  <span class="badge"><span class="dot"></span> ١٨ مكوّنًا · عربي <b>RTL</b> · بدون مكتبات</span>
   <h1><span>عناصر إدخال عربية</span><br>شغّالة فعلًا، جاهزة للنسخ</h1>
-  <p class="lede">سبعتاشر عنصر إدخال بتظهر في النماذج، متنفّذة هنا على خلفية داكنة بخط عربي وأرقام عربية-هندية. كل كارت فيه اسم العنصر ووظيفته ومثال حي تجرّبه بإيدك، والكود الجاهز في مستند المهارة.</p>
+  <p class="lede">ثمانية عشر عنصر إدخال وتنبيه بتظهر في النماذج، متنفّذة هنا على خلفية داكنة بخط عربي وأرقام عربية-هندية. كل كارت فيه اسم العنصر ووظيفته ومثال حي تجرّبه بإيدك، والكود الجاهز في مستند المهارة.</p>
   <div class="meta">
     <span class="chip">بدون مكتبات خارجية</span>
     <span class="chip">يعمل بالكيبورد</span>
@@ -1150,13 +1234,57 @@ svg{display:block}
       </div>
     </article>
 
+
+    <!-- ١٨ -->
+    <article class="card">
+      <div class="card__head">
+        <span class="card__num">١٨</span>
+        <div>
+          <h2 class="card__title">تنبيهات (Toast)</h2>
+          <p class="card__en">Toast Notifications</p>
+        </div>
+      </div>
+      <p class="card__desc">رسالة قصيرة تطلع فوق الصفحة وتختفي لوحدها: نجاح، خطأ، تحذير، معلومة. المدة والمكان تحت إيدك، وفيه إغلاق يدوي. التنبيه العادي بيتقرا بهدوء لقارئ الشاشة (polite)، والخطأ بيتقرا فورًا (assertive)، والاتنين بيحترموا تقليل الحركة.</p>
+      <div class="demo">
+        <div class="t-acts">
+          <button class="btn t-ok" type="button" data-toast="ok">نجاح</button>
+          <button class="btn t-bad" type="button" data-toast="bad">خطأ</button>
+          <button class="btn t-warn" type="button" data-toast="warn">تحذير</button>
+          <button class="btn t-info" type="button" data-toast="info">معلومة</button>
+        </div>
+        <div class="t-opts">
+          <label class="t-opt">مدة الإغلاق
+            <select class="t-sel" id="toastDur">
+              <option value="3000">٣ ثواني</option>
+              <option value="5000" selected>٥ ثواني</option>
+              <option value="10000">١٠ ثواني</option>
+              <option value="0">من غير إغلاق تلقائي</option>
+            </select>
+          </label>
+          <label class="t-opt">المكان
+            <select class="t-sel" id="toastPos">
+              <option value="top" selected>فوق</option>
+              <option value="bottom">تحت</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint" id="toastHint">دوس على أي زرار. التنبيه بيقف لو حطيت الماوس عليه أو ركّزت جواه، وبيكمّل العدّ لما تبعد.</p>
+      </div>
+    </article>
   </div>
 </main>
 
 <footer class="foot wrap">
-  <p><b>عناصر إدخال عربية</b> · ١٧ مكوّن · HTML وCSS وJavaScript بدون أي مكتبة خارجية.</p>
+  <p><b>عناصر إدخال عربية</b> · ١٨ مكوّن · HTML وCSS وJavaScript بدون أي مكتبة خارجية.</p>
   <p>الأرقام عربية-هندية (٠١٢٣٤٥٦٧٨٩)، والاتجاه من اليمين لليسار، وكل عنصر بيشتغل بالكيبورد.</p>
 </footer>
+<div class="toasts" id="toasts" data-pos="top">
+  <div class="toasts__stack">
+    <div class="toasts__live" id="toastsPolite" aria-live="polite" aria-atomic="false"></div>
+    <div class="toasts__live" id="toastsAlert" role="alert" aria-live="assertive" aria-atomic="false"></div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -2130,6 +2258,106 @@ svg{display:block}
   }
   bsel.addEventListener("change", bselSync);
   bselSync();
+
+
+  /* ===== ١٨ toasts ===== */
+  var toastWrap = document.getElementById("toasts");
+  var politeBox = document.getElementById("toastsPolite");
+  var alertBox = document.getElementById("toastsAlert");
+  var toastDurSel = document.getElementById("toastDur");
+  var toastPosSel = document.getElementById("toastPos");
+  var TOAST_MAX = 3;
+  var TOASTS = {
+    ok:   { icon: "✓", title: "تم الحفظ",   msg: "الطلب اتحفظ في المسودة، وتقدر ترجع له في أي وقت." },
+    bad:  { icon: "!", title: "مش اتحفظ",   msg: "الاتصال قطع. اللي كتبته لسه موجود، جرّب تحفظ تاني." },
+    warn: { icon: "!", title: "راجع الرقم", msg: "الكمية أقل من الحد الأدنى (١٠). لو ده مقصود كمّل." },
+    info: { icon: "i", title: "معلومة",     msg: "التعديلات بتتحفظ تلقائي كل ٣٠ ثانية." }
+  };
+
+  function toastClose(el) {
+    if (!el || el.getAttribute("data-closing")) return;
+    el.setAttribute("data-closing", "1");
+    if (el._timer) { clearTimeout(el._timer); el._timer = null; }
+    el.classList.add("is-out");
+    setTimeout(function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 220);
+  }
+
+  function toastArm(el, ms) {
+    el._remain = ms;
+    if (!ms) { el.classList.add("is-static"); return; }
+    el._start = Date.now();
+    el._timer = setTimeout(function () { toastClose(el); }, ms);
+  }
+
+  function toastPause(el) {
+    if (!el._remain || el.getAttribute("data-closing")) return;
+    clearTimeout(el._timer); el._timer = null;
+    el._remain = Math.max(0, el._remain - (Date.now() - el._start));
+    el.classList.add("is-paused");
+  }
+
+  function toastResume(el) {
+    if (!el._remain || el.getAttribute("data-closing")) return;
+    el._start = Date.now();
+    el._timer = setTimeout(function () { toastClose(el); }, el._remain);
+    el.classList.remove("is-paused");
+  }
+
+  function toastShow(kind) {
+    var data = TOASTS[kind] || TOASTS.info;
+    var box = (kind === "bad") ? alertBox : politeBox;
+    var ms = parseInt(toastDurSel.value, 10) || 0;
+
+    var el = document.createElement("div");
+    el.className = "toast toast--" + kind;
+    el.setAttribute("data-kind", kind);
+    el.innerHTML =
+      '<span class="toast__icon" aria-hidden="true">' + data.icon + '</span>' +
+      '<div class="toast__body">' +
+        '<p class="toast__title"></p>' +
+        '<p class="toast__msg"></p>' +
+      '</div>' +
+      '<button class="toast__close" type="button" aria-label="إغلاق التنبيه">✕</button>';
+    el.querySelector(".toast__title").textContent = data.title;
+    el.querySelector(".toast__msg").textContent = data.msg;
+
+    var bar = document.createElement("i");
+    bar.className = "toast__bar";
+    if (ms) { bar.style.animationDuration = ms + "ms"; } else { bar.style.display = "none"; }
+    el.appendChild(bar);
+
+    el.querySelector(".toast__close").addEventListener("click", function () { toastClose(el); });
+    el.addEventListener("mouseenter", function () { toastPause(el); });
+    el.addEventListener("mouseleave", function () { toastResume(el); });
+    el.addEventListener("focusin", function () { toastPause(el); });
+    el.addEventListener("focusout", function () { toastResume(el); });
+
+    box.appendChild(el);
+    while (box.children.length > TOAST_MAX) {
+      toastClose(box.firstElementChild);
+      box.removeChild(box.firstElementChild);
+    }
+    toastArm(el, ms);
+    if (toastHint) {
+      toastHint.textContent = "اتفتح تنبيه " + data.title + " — " +
+        (ms ? "بيقفل لوحده بعد " + (ms / 1000).toLocaleString("ar-EG") + " ثانية" : "بيقفل بالإيد بس") +
+        "، والمكان " + (toastWrap.getAttribute("data-pos") === "top" ? "فوق" : "تحت") + ".";
+      toastHint.className = "hint is-ok";
+    }
+    return el;
+  }
+
+  var toastHint = document.getElementById("toastHint");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-toast]"), function (b) {
+    b.addEventListener("click", function () { toastShow(b.getAttribute("data-toast")); });
+  });
+  if (toastPosSel) {
+    toastPosSel.addEventListener("change", function () {
+      toastWrap.setAttribute("data-pos", toastPosSel.value);
+    });
+  }
 
 })();
 </script>
